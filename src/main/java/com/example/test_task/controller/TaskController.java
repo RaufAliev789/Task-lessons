@@ -75,11 +75,11 @@ public class TaskController {
         }
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}/done")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id){
         log.info("The method 'deleteTask' started. id = {}", id);
         try{
-            taskService.deleteTask(id);
+            taskService.doneTask(id);
             log.info("The method 'deleteTask' finished successfully. id = {}", id);
             return ResponseEntity.status(HttpStatus.OK)
                     .build();
@@ -90,7 +90,7 @@ public class TaskController {
         }
     }
 
-    @PostMapping("/{id}/in_progress")
+    @PostMapping("/{id}/start")
     public ResponseEntity<Task> in_progressTask(@PathVariable Long id){
         log.info("The method 'in_progressTask' started. id = {}", id);
         try{
